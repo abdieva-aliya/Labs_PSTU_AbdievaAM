@@ -16,6 +16,19 @@ int size(const char* name) {
     return size;
 }
 
+void print(const char* name) {
+    FILE* f = fopen(name, "r");
+    if (!f) {
+        return;
+    }
+    
+    char buf[255];
+    while (fgets(buf, 255, f) != NULL) {
+        cout << buf;
+    }
+    fclose(f);
+}
+
 int main() {
     setlocale(LC_ALL, "Russian");
     char buf[255];
@@ -45,6 +58,9 @@ int main() {
 
     cout << "Размер F1: " << size("F1.txt") << " байт" << endl;
     cout << "Размер F2: " << size("F2.txt") << " байт" << endl;
+
+    print("F1.txt");
+    print("F2.txt");
 
     return 0;
 }
