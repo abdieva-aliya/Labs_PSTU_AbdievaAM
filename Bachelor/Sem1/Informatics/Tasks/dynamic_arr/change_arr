@@ -1,4 +1,5 @@
 #include <iostream>
+#include <clocale>
 using namespace std;
 
 int main() {
@@ -18,38 +19,37 @@ int main() {
     cout << "Введите элемент для добавления: ";
     cin >> add;
 
-    int* newArr = new int[n + 1];
+    int* newA = new int[n + 1];
     for (int i = 0; i < n; i++) {
-        newArr[i] = a[i];
+        newA[i] = a[i];
     }
-    newArr[n] = add;
+    newA[n] = add;
 
     delete[] a;
-    a = newArr;
+    a = newA;
     n++;
 
     cout << "После добавления: ";
     for (int i = 0; i < n; i++) cout << a[i] << " ";
     cout << endl;
 
-    // --- УДАЛЕНИЕ элемента по индексу ---
-    int index;
-    cout << "Введите индекс для удаления (0.." << n - 1 << "): ";
-    cin >> index;
+    int ind;
+    cout << "Введите индекс для удаления: ";
+    cin >> ind;
 
-    if (index < 0 || index >= n) {
+    if (ind < 0 || ind >= n) {
         cout << "Неверный индекс!" << endl;
     } else {
-        int* newArr2 = new int[n - 1];
+        int* newA2 = new int[n - 1];
         int j = 0;
         for (int i = 0; i < n; i++) {
-            if (i != index) {
-                newArr2[j++] = a[i];
+            if (i != ind) {
+                newA2[j++] = a[i];
             }
         }
 
         delete[] a;
-        a = newArr2;
+        a = newA2;
         n--;
 
         cout << "После удаления: ";
