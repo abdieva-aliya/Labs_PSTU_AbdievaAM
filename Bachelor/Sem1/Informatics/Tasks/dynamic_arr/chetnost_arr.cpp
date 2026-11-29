@@ -5,53 +5,38 @@ using namespace std;
 int main() {
     setlocale(LC_ALL, "Russian");
 
-    int rows, cols;
-    cout << "Строк: ";
-    cin >> rows;
-    cout << "Столбцов: ";
-    cin >> cols;
+    int n;
+    cout << "Размер массива: ";
+    cin >> n;
 
-    int** arr = new int*[rows];
-    for (int i = 0; i < rows; i++) {
-        arr[i] = new int[cols];
-    }
-
+    int* arr = new int[n];
     cout << "Введите элементы: ";
-    for (int i = 0; i < rows; i++) {
-        for (int j = 0; j < cols; j++) {
-            cin >> arr[i][j];
-        }
+    for (int i = 0; i < n; i++) {
+        cin >> arr[i];
     }
 
-    // Для каждой строки делаем копию в обычный массив
-    for (int i = 0; i < rows; i++) {
-        int* row = new int[cols];
-        for (int j = 0; j < cols; j++) {
-            row[j] = arr[i][j];
-        }
+    // Копия массива, чтобы суммы считались по исходным значениям
+    int* copy = new int[n];
+    for (int i = 0; i < n; i++) {
+        copy[i] = arr[i];
+    }
 
-        for (int j = 0; j < cols; j++) {
-            if (row[j] % 2 == 0) {
-                if (j == 0 || j == cols - 1)
-                    arr[i][j] = 0;
-                else
-                    arr[i][j] = row[j - 1] + row[j + 1];
-            }
+    for (int i = 0; i < n; i++) {
+        if (copy[i] % 2 == 0) {
+            if (i == 0 || i == n - 1)
+                arr[i] = 0;
+            else
+                arr[i] = copy[i - 1] + copy[i + 1];
         }
-        delete[] row;
     }
 
     cout << "Результат: ";
-    for (int i = 0; i < rows; i++) {
-        for (int j = 0; j < cols; j++) {
-            cout << arr[i][j] << " ";
-        }
-        cout << endl;
+    for (int i = 0; i < n; i++) {
+        cout << arr[i] << " ";
     }
+    cout << endl;
 
-    for (int i = 0; i < rows; i++) {
-        delete[] arr[i];
-    }
     delete[] arr;
+    delete[] copy;
     return 0;
 }
