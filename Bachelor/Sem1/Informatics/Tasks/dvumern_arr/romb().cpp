@@ -11,8 +11,6 @@ int main() {
     cout << "Столбцов: ";
     cin >> cols;
 
-    int arr[100][100];
-
     // Центр матрицы
     int x = rows / 2;
     int y = cols / 2;
@@ -23,7 +21,7 @@ int main() {
     } else {
         m = cols;
     }
-    int r = (m - 1) / 2; // Радиус
+    int r = (m - 1) / 2; // радиус
 
     for (int i = 0; i < rows; i++) {
         for (int j = 0; j < cols; j++) {
@@ -39,20 +37,16 @@ int main() {
                 dj = -dj;
             }
 
-            if (di + dj == r) {
-                arr[i][j] = 1;
+            int sum = di + dj;
+            if (sum > r) {
+                cout << "  ";   // снаружи — два пробела для выравнивания
+            } else if (sum == r) {
+                cout << "1 ";
             } else {
-                arr[i][j] = 0;
+                cout << "0 ";
             }
-        }
-    }
-
-    for (int i = 0; i < rows; i++) {
-        for (int j = 0; j < cols; j++) {
-            cout << arr[i][j] << " ";
         }
         cout << endl;
     }
-
     return 0;
 }
