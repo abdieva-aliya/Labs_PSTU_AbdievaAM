@@ -155,7 +155,7 @@ Node2* pushIndex2(Node2* top, int value, int pos) {
     return top;
 }
 
-Node2* eraseIndex2(Node2* top, int pos) {
+Node2* deleteIndex2(Node2* top, int pos) {
     if (!top) {
         return nullptr;
     }
@@ -185,7 +185,7 @@ Node2* eraseIndex2(Node2* top, int pos) {
 
 Node2* deleteK2(Node2* top, int start, int k) {
     for (int i = 0; i < k; i++) {
-    top = eraseIndex2(top, start);
+    top = deleteIndex2(top, start);
     }
     return top;
 }
@@ -243,90 +243,114 @@ int main() {
 
     cout << "ОДНОНАПРАВЛЕННЫЙ СТЕК" << endl;
     Node1* stack1 = nullptr;
-    cout << endl;
-    
-    cout << "Создание (добавление на вершину)" << endl;
-    stack1 = pushFront(stack1, 20);
+
+    int n, val, pos, start, k;
+    cout << "Сколько элементов в стеке? ";
+    cin >> n;
+    for (int i = 0; i < n; i++) {
+        cout << "Элемент " << i + 1 << ": ";
+        cin >> val;
+        stack1 = pushFront(stack1, val); // Кладем на вершину
+    }
     cout << "Стек: ";
     print(stack1);
     cout << endl;
 
-    cout << "Добавление на дно (в конец)" << endl;
-    stack1 = pushBack(stack1, 10);
+    cout << "Добавление на вершину. Введите число: ";
+    cin >> val;
+    stack1 = pushFront(stack1, val);
     cout << "Стек: ";
     print(stack1);
     cout << endl;
 
-    cout << "Добавление по индексу 1" << endl;
-    stack1 = pushIndex(stack1, 15, 1);
+    cout << "Добавление на дно. Введите число: "; cin >> val;
+    stack1 = pushBack(stack1, val);
     cout << "Стек: ";
     print(stack1);
     cout << endl;
 
-    cout << "Добавление k элементов (2 элемента с индекса 0)" << endl;
-    stack1 = addK(stack1, 0, 2);
-    cout << "Стек: ";
-    print(stack1);
-
-    cout << "Удаление k элементов (2 элемента с индекса 1)" << endl;
-    stack1 = deleteK(stack1, 1, 2);
+    cout << "Добавление по индексу. Введите индекс и число: ";
+    cin >> pos >> val;
+    stack1 = pushIndex(stack1, val, pos);
     cout << "Стек: ";
     print(stack1);
     cout << endl;
 
-    cout << "Сортировка" << endl;
+    cout << "Добавление k элементов. Введите индекс и k: ";
+    cin >> start >> k;
+    stack1 = addK(stack1, start, k);
+    cout << "Стек: ";
+    print(stack1);
+    cout << endl;
+
+    cout << "Удаление k элементов. Введите индекс и k: ";
+    cin >> start >> k;
+    stack1 = deleteK(stack1, start, k);
+    cout << "Стек: ";
+    print(stack1);
+    cout << endl;
+
+    cout << "Сортировка..." << endl;
     stack1 = sortList(stack1);
     cout << "Отсортированный: ";
     print(stack1);
-    cout << endl;
-    
-    cout << "Очистка:";
     clear(stack1);
-    cout << "Стек очищен." << endl;
+    cout << endl;
 
-
-    cout << endl << "ДВУНАПРАВЛЕННЫЙ СТЕК" << endl;
+    cout << "ДВУНАПРАВЛЕННЫЙ СТЕК" << endl;
     Node2* stack2 = nullptr;
-    
-    cout << "Создание" << endl;
-    stack2 = pushFront2(stack2, 20);
+
+    cout << "Сколько элементов в стеке? "; cin >> n;
+    for (int i = 0; i < n; i++) {
+        cout << "Элемент " << i + 1 << ": ";
+        cin >> val;
+        stack2 = pushFront2(stack2, val);
+    }
     cout << "Стек: ";
     print2(stack2);
     cout << endl;
 
-    cout << "Добавление на дно" << endl;
-    stack2 = pushBack2(stack2, 10);
+    cout << "Добавление на вершину. Введите число: ";
+    cin >> val;
+    stack2 = pushFront2(stack2, val);
     cout << "Стек: ";
     print2(stack2);
     cout << endl;
 
-    cout << "Добавление по индексу 1" << endl;
-    stack2 = pushIndex2(stack2, 15, 1);
+    cout << "Добавление на дно. Введите число: ";
+    cin >> val;
+    stack2 = pushBack2(stack2, val);
     cout << "Стек: ";
     print2(stack2);
     cout << endl;
 
-    cout << "Добавление k элементов (2 элемента с индекса 0)" << endl;
-    stack2 = addK2(stack2, 0, 2);
+    cout << "Добавление по индексу. Введите индекс и число: ";
+    cin >> pos >> val;
+    stack2 = pushIndex2(stack2, val, pos);
     cout << "Стек: ";
     print2(stack2);
     cout << endl;
 
-    cout << "Удаление k элементов (2 элемента с индекса 1)" << endl;
-    stack2 = deleteK2(stack2, 1, 2);
+    cout << "Добавление k элементов. Введите индекс и k: ";
+    cin >> start >> k;
+    stack2 = addK2(stack2, start, k);
     cout << "Стек: ";
     print2(stack2);
     cout << endl;
 
-    cout << "Сортировка" << endl;
+    cout << "Удаление k элементов. Введите индекс и k: ";
+    cin >> start >> k;
+    stack2 = deleteK2(stack2, start, k);
+    cout << "Стек: ";
+    print2(stack2);
+    cout << endl;
+
+    cout << "Сортировка..." << endl;
     stack2 = sortList2(stack2);
     cout << "Отсортированный: ";
     print2(stack2);
-    cout << endl;
-    
-    cout << "Очистка:";
     clear2(stack2);
-    cout << "Стек очищен." << endl;
+    cout << endl;
 
     return 0;
 }
