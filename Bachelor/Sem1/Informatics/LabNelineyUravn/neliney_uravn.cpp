@@ -189,7 +189,7 @@ int main() {
     nia = removeKey(ia, nia, keyInt);
     cout << "int: ";
     for (int i = 0; i < nia; i++) {
-        cout << ia[i] << " " << endl;
+        cout << ia[i] << " ";
     }
 
     // double
@@ -207,7 +207,7 @@ int main() {
     nda = removeKey(da, nda, keyDouble);
     cout << "double: ";
     for (int i = 0; i < nda; i++) {
-        cout << da[i] << " " << endl;
+        cout << da[i] << " ";
     }
 
     // 4. Шаблон
