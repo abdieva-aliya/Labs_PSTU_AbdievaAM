@@ -61,27 +61,6 @@ Node1* insert(Node1* head, int k, int data) {
     return head;
 }
 
-// Добавление перед заданным элементом
-Node1* pushBefore(Node1* head, int target, int value) {
-    if (head == nullptr) {
-        return head;
-    }
-    if (head->data == target) {
-        return pushFront(head, value);
-    }
-    Node1* current = head;
-    while (current->next != nullptr && current->next->data != target) {
-        current = current->next;
-    }
-    if (current->next != nullptr) {
-        Node1* newNode = new Node1;
-        newNode->data = value;
-        newNode->next = current->next;
-        current->next = newNode;
-    }
-    return head;
-}
-
 // Удаление первого элемента
 Node1* popFront(Node1* head) {
     if (head == nullptr) {
@@ -226,23 +205,6 @@ Node2* insert2(Node2* head, int k, int data) {
         left->next->prev = temp;
     }
     left->next = temp;
-    return head;
-}
-
-Node2* pushBefore2(Node2* head, int target, int value) {
-    Node2* current = head;
-    while (current && current->data != target) {
-        current = current->next;
-    }
-    if (current) {
-        Node2* newNode = new Node2{value, current->prev, current};
-        if (current->prev) {
-            current->prev->next = newNode;
-        } else {
-            head = newNode;
-        }
-        current->prev = newNode;
-    }
     return head;
 }
 
