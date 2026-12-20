@@ -329,8 +329,8 @@ int main() {
     cout << endl;
 
     cout << "Добавление по индексу. Введите индекс и число: ";
-    cin >> val >> pos;
-    h1 = insert(h1, val, pos);
+    cin >> pos >> val;
+    h1 = insert(h1, pos, val);
     cout << "Список: ";
     print(h1);
     cout << endl;
@@ -384,9 +384,9 @@ int main() {
     print2(h2);
     cout << endl;
 
-    cout << "Добавление по индексу. Введите число и индекс: ";
-    cin >> val >> pos;
-    h2 = insert2(h2, val, pos);
+    cout << "Добавление по индексу. Введите индекс и число: ";
+    cin >> pos >> val;
+    h2 = insert2(h2, pos, val);
     cout << "Список: ";
     print2(h2);
     cout << endl;
