@@ -123,14 +123,24 @@ double iteration(double (*func)(double), double x0, double eps) {
     cout << endl << "Метод итераций:" << endl;
     double x = x0;
     int step = 1;
-    while (true) {
+    while (step <= 100) { // Ограничение шагов
+        if (x == 0) { // Защита от деления на ноль
+            cout << "Ошибка: x = 0 на шаге " << step << endl;
+            return x;
+        }
         double next = 2.0 - sin(1.0 / x);
+        if (isnan(next)) {
+            cout << "Ошибка: NaN на шаге " << step << endl;
+            return x;
+        }
         cout << "Шаг " << step++ << ": x=" << x << ", next=" << next << endl;
         if (fabs(next - x) < eps) {
             return next;
         }
         x = next;
     }
+    cout << "Метод итераций не сошелся за 100 шагов." << endl;
+    return x;
 }
 
 int main() {
