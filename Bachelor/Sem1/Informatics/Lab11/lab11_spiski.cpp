@@ -337,75 +337,118 @@ void print2(Node2* head) {
 int main() {
     setlocale(LC_ALL, "Russian");
 
-    cout << "1. Создание списков" << endl;
+    cout << "ОДНОНАПРАВЛЕННЫЙ СПИСОК" << endl;
     Node1* h1 = nullptr;
-    h1 = pushBack(h1, 10);
-    h1 = pushBack(h1, 30);
-    cout << "Однонаправленный: ";
-    print(h1);
 
-    Node2* h2 = nullptr;
-    h2 = pushBack2(h2, 10);
-    h2 = pushBack2(h2, 30);
-    cout << "Двунаправленный: ";
-    print2(h2);
+    int n, val, pos, start, k;
+    cout << "Сколько элементов в списке? ";
+    cin >> n;
+    for (int i = 0; i < n; i++) {
+        cout << "Элемент " << i + 1 << ": ";
+        cin >> val;
+        h1 = pushBack(h1, val);
+    }
+    cout << "Список: ";
+    print(h1);
     cout << endl;
 
-    cout << "2. Добавление в начало, конец, по индексу" << endl;
-    h1 = pushFront(h1, 5);
-    h1 = pushBack(h1, 40);
-    h1 = insert(h1, 1, 20);
-    cout << "Однонаправленный: ";
+    cout << "Добавление в начало. Введите число: ";
+    cin >> val;
+    h1 = pushFront(h1, val);
+    cout << "Список: ";
     print(h1);
-
-    h2 = pushFront2(h2, 5);
-    h2 = pushBack2(h2, 40);
-    h2 = insert2(h2, 1, 20);
-    cout << "Двунаправленный: ";
-    print2(h2);
     cout << endl;
 
-    cout << "3. Добавление перед и после" << endl;
-    h1 = pushBefore(h1, 40, 35); // Перед 40
-    h1 = insert(h1, 4, 45);      // После 40 (т.к. 40 теперь на индексе 4)
-    cout << "Однонаправленный: ";
+    cout << "Добавление в конец. Введите число: ";
+    cin >> val;
+    h1 = pushBack(h1, val);
+    cout << "Список: ";
     print(h1);
-
-    h2 = pushBefore2(h2, 40, 35);
-    h2 = insert2(h2, 4, 45);
-    cout << "Двунаправленный: ";
-    print2(h2);
     cout << endl;
 
-    cout << "4. Удаление и добавление k элементов" << endl;
-    h1 = deleteK(h1, 1, 2); // Удалить 2 элемента с индекса 1
-    cout << "Однонаправленный (после удаления): ";
+    cout << "Добавление по индексу. Введите индекс и число: ";
+    cin >> val >> pos;
+    h1 = insert(h1, val, pos);
+    cout << "Список: ";
     print(h1);
-    h1 = addK(h1, 1, 2); // Добавить 2 элемента с индекса 1
-    cout << "Однонаправленный (после добавления): ";
-    print(h1);
-
-    h2 = deleteK2(h2, 1, 2);
-    cout << "Двунаправленный (после удаления): ";
-    print2(h2);
-    h2 = addK2(h2, 1, 2);
-    cout << "Двунаправленный (после добавления): ";
-    print2(h2);
     cout << endl;
 
-    cout << "6. Сортировка" << endl;
+    cout << "Добавление k элементов. Введите индекс и k: ";
+    cin >> start >> k;
+    h1 = addK(h1, start, k);
+    cout << "Список: ";
+    print(h1);
+    cout << endl;
+
+    cout << "Удаление k элементов. Введите индекс и k: ";
+    cin >> start >> k;
+    h1 = deleteK(h1, start, k);
+    cout << "Список: "; 
+    print(h1);
+    cout << endl;
+
+    cout << "Сортировка..." << endl;
     h1 = sortList(h1);
-    cout << "Однонаправленный: ";
+    cout << "Отсортированный: "; 
     print(h1);
-    h2 = sortList2(h2);
-    cout << "Двунаправленный: ";
+    clear(h1);
+    cout << endl;
+
+    cout << "ДВУНАПРАВЛЕННЫЙ СПИСОК" << endl;
+    Node2* h2 = nullptr;
+
+    cout << "Сколько элементов в списке? ";
+    cin >> n;
+    for (int i = 0; i < n; i++) {
+        cout << "Элемент " << i + 1 << ": ";
+        cin >> val;
+        h2 = pushBack2(h2, val);
+    }
+    cout << "Список: ";
     print2(h2);
     cout << endl;
 
-    cout << "7. Удаление списков" << endl;
-    clear(h1);
+    cout << "Добавление в начало. Введите число: ";
+    cin >> val;
+    h2 = pushFront2(h2, val);
+    cout << "Список: ";
+    print2(h2);
+    cout << endl;
+
+    cout << "Добавление в конец. Введите число: ";
+    cin >> val;
+    h2 = pushBack2(h2, val);
+    cout << "Список: ";
+    print2(h2);
+    cout << endl;
+
+    cout << "Добавление по индексу. Введите число и индекс: ";
+    cin >> val >> pos;
+    h2 = insert2(h2, val, pos);
+    cout << "Список: ";
+    print2(h2);
+    cout << endl;
+
+    cout << "Добавление k элементов. Введите индекс и k: ";
+    cin >> start >> k;
+    h2 = addK2(h2, start, k);
+    cout << "Список: ";
+    print2(h2);
+    cout << endl;
+
+    cout << "Удаление k элементов. Введите индекс и k: ";
+    cin >> start >> k;
+    h2 = deleteK2(h2, start, k);
+    cout << "Список: ";
+    print2(h2);
+    cout << endl;
+
+    cout << "Сортировка..." << endl;
+    h2 = sortList2(h2);
+    cout << "Отсортированный: ";
+    print2(h2);
     clear2(h2);
-    cout << "Списки очищены. Память освобождена." << endl;
+    cout << endl;
 
     return 0;
 }
