@@ -88,7 +88,6 @@ double df(double x) {
 }
 
 double pol_del(double (*func)(double), double a, double b, double eps) {
-    cout << endl << "Метод половинного деления:" << endl;
     int step = 1;
     while ((b - a) > eps && step <= 100) {
         double c = (a + b) / 2.0;
@@ -104,7 +103,6 @@ double pol_del(double (*func)(double), double a, double b, double eps) {
 }
 
 double newton(double (*func)(double), double (*deriv)(double), double x0, double eps) {
-    cout << endl << "Метод Ньютона:" << endl;
     double x = x0;
     int step = 1;
     while (fabs(func(x)) > eps && step <= 100) {
@@ -120,7 +118,6 @@ double newton(double (*func)(double), double (*deriv)(double), double x0, double
 }
 
 double iteration(double (*func)(double), double x0, double eps) {
-    cout << endl << "Метод итераций:" << endl;
     double x = x0;
     int step = 1;
     while (step <= 100) { // Ограничение шагов
@@ -244,7 +241,7 @@ int main() {
     nta = deleteTemplate(ta, nta, keyTempl);
     cout << "шаблон int: ";
     for (int i = 0; i < nta; i++) {
-        cout << ta[i] << " " << endl;
+        cout << ta[i] << " ";
     }
 
     // 5. Решение уравнения
