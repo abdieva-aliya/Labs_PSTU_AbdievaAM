@@ -90,14 +90,15 @@ double df(double x) {
 double pol_del(double (*func)(double), double a, double b, double eps) {
     cout << endl << "Метод половинного деления:" << endl;
     int step = 1;
-    while ((b - a) > eps) {
+    while ((b - a) > eps && step <= 100) {
         double c = (a + b) / 2.0;
-        cout << "Шаг " << step++ << ": c=" << c << ", f(c)=" << func(c) << endl;
+        cout << "Шаг " << step << ": c=" << c << ", f(c)=" << func(c) << endl;
         if (func(a) * func(c) <= 0) {
             b = c;
         } else {
             a = c;
         }
+        step++;
     }
     return (a + b) / 2.0;
 }
