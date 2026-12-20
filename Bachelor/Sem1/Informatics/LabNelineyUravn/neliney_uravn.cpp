@@ -173,6 +173,7 @@ int main() {
     for (int i = 0; i < nca; i++) {
         cout << ca[i] << " ";
     }
+    cout << endl;
 
     // int
     int nia;
@@ -191,6 +192,7 @@ int main() {
     for (int i = 0; i < nia; i++) {
         cout << ia[i] << " ";
     }
+    cout << endl;
 
     // double
     int nda;
@@ -209,6 +211,7 @@ int main() {
     for (int i = 0; i < nda; i++) {
         cout << da[i] << " ";
     }
+    cout << endl;
 
     // 4. Шаблон
     cout << endl << "4. Шаблон функции" << endl;
