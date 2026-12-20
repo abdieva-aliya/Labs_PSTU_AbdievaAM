@@ -107,8 +107,12 @@ double newton(double (*func)(double), double (*deriv)(double), double x0, double
     cout << endl << "Метод Ньютона:" << endl;
     double x = x0;
     int step = 1;
-    while (fabs(func(x)) > eps) {
+    while (fabs(func(x)) > eps && step <= 100) {
         double next = x - func(x) / deriv(x);
+        if (isnan(next)) {
+            cout << "Ошибка: получено NaN на шаге " << step << endl;
+            return x;
+        }
         cout << "Шаг " << step++ << ": x=" << x << ", next=" << next << endl;
         x = next;
     }
