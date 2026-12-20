@@ -233,89 +233,116 @@ int main() {
 
     cout << "ОДНОНАПРАВЛЕННАЯ ОЧЕРЕДЬ" << endl;
     Node1* q1 = nullptr;
-    
-    cout << "Добавление в конец" << endl;
-    q1 = pushBack(q1, 10); 
-    q1 = pushBack(q1, 20);
+
+    int n, val, pos, start, k;
+    cout << "Сколько элементов в очереди? ";
+    cin >> n;
+    for (int i = 0; i < n; i++) {
+        cout << "Элемент " << i + 1 << ": ";
+        cin >> val;
+        q1 = pushBack(q1, val);
+    }
+    cout << "Очередь: "; 
+    print(q1);
+    cout << endl;
+
+    cout << "Добавление в начало. Введите число: ";
+    cin >> val;
+    q1 = pushFront(q1, val);
     cout << "Очередь: ";
     print(q1);
     cout << endl;
 
-    cout << "Добавление в начало" << endl;
-    q1 = pushFront(q1, 5);
+    cout << "Добавление в конец. Введите число: ";
+    cin >> val;
+    q1 = pushBack(q1, val);
     cout << "Очередь: ";
     print(q1);
     cout << endl;
 
-    cout << "Добавление по индексу 1:" << endl;
-    q1 = pushIndex(q1, 15, 1);
+    cout << "Добавление по индексу. Введите индекс и число: ";
+    cin >> pos >> val;
+    q1 = pushIndex(q1, val, pos);
     cout << "Очередь: ";
     print(q1);
     cout << endl;
 
-    cout << "Добавление k элементов (2 с индекса 0):" << endl;
-    q1 = addK(q1, 0, 2);
+    cout << "Добавление k элементов. Введите индекс и k: ";
+    cin >> start >> k;
+    q1 = addK(q1, start, k);
     cout << "Очередь: ";
     print(q1);
     cout << endl;
 
-    cout << "Удаление k элементов (2 с индекса 1):" << endl;
-    q1 = deleteK(q1, 1, 2);
+    cout << "Удаление k элементов. Введите индекс и k: ";
+    cin >> start >> k;
+    q1 = deleteK(q1, start, k);
     cout << "Очередь: ";
     print(q1);
     cout << endl;
 
-    cout << "Сортировка:" << endl;
+    cout << "Сортировка..." << endl;
     q1 = sortList(q1);
-    cout << "Отсортированная: "; 
+    cout << "Отсортированная: ";
     print(q1);
-    cout << endl;
-
     clear(q1);
-    cout << "Очередь очищена." << endl;
+    cout << endl;
 
     cout << "ДВУНАПРАВЛЕННАЯ ОЧЕРЕДЬ" << endl;
     Node2* q2 = nullptr;
-    
-    cout << "Добавление в конец" << endl;
-    q2 = pushBack2(q2, 10);
-    q2 = pushBack2(q2, 20);
+
+    cout << "Сколько элементов в очереди? ";
+    cin >> n;
+    for (int i = 0; i < n; i++) {
+        cout << "Элемент " << i + 1 << ": "; 
+        cin >> val;
+        q2 = pushBack2(q2, val);
+    }
     cout << "Очередь: ";
     print2(q2);
     cout << endl;
 
-    cout << "Добавление в начало" << endl;
-    q2 = pushFront2(q2, 5);
+    cout << "Добавление в начало. Введите число: ";
+    cin >> val;
+    q2 = pushFront2(q2, val);
     cout << "Очередь: ";
     print2(q2);
     cout << endl;
 
-    cout << "Добавление по индексу 1:" << endl;
-    q2 = pushIndex2(q2, 15, 1);
+    cout << "Добавление в конец. Введите число: ";
+    cin >> val;
+    q2 = pushBack2(q2, val);
     cout << "Очередь: ";
     print2(q2);
     cout << endl;
 
-    cout << "Добавление k элементов (2 с индекса 0):" << endl;
-    q2 = addK2(q2, 0, 2);
+    cout << "Добавление по индексу. Введите индекс и число: ";
+    cin >> pos >> val;
+    q2 = pushIndex2(q2, val, pos);
     cout << "Очередь: ";
     print2(q2);
     cout << endl;
 
-    cout << "Удаление k элементов (2 с индекса 1):" << endl;
-    q2 = deleteK2(q2, 1, 2);
+    cout << "Добавление k элементов. Введите индекс и k: ";
+    cin >> start >> k;
+    q2 = addK2(q2, start, k);
     cout << "Очередь: ";
     print2(q2);
     cout << endl;
 
-    cout << "Сортировка:" << endl;
+    cout << "Удаление k элементов. Введите индекс и k: ";
+    cin >> start >> k;
+    q2 = deleteK2(q2, start, k);
+    cout << "Очередь: ";
+    print2(q2);
+    cout << endl;
+
+    cout << "Сортировка..." << endl;
     q2 = sortList2(q2);
     cout << "Отсортированная: ";
     print2(q2);
-    cout << endl;
-
     clear2(q2);
-    cout << "Очередь очищена." << endl;
+    cout << endl;
 
     return 0;
 }
