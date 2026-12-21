@@ -31,6 +31,35 @@ Node1* pushBack(Node1* head, int value) {
     return head;
 }
 
+// Добавление перед заданным элементом
+Node1* pushBefore(Node1* head, int value, int target) {
+    if (!head) return head;
+    if (head->data == target) return pushFront(head, value); // если цель — голова
+    
+    Node1* temp = head;
+    while (temp->next && temp->next->data != target) {
+        temp = temp->next;
+    }
+    if (temp->next) { // нашли
+        Node1* newNode = new Node1{value, temp->next};
+        temp->next = newNode;
+    }
+    return head;
+}
+
+// Добавление после заданного элемента
+Node1* pushAfter(Node1* head, int value, int target) {
+    Node1* temp = head;
+    while (temp && temp->data != target) {
+        temp = temp->next;
+    }
+    if (temp) { // нашли
+        Node1* newNode = new Node1{value, temp->next};
+        temp->next = newNode;
+    }
+    return head;
+}
+
 // Поиск узла по его индексу
 Node1* getAt(Node1* head, int k) {
     if (k < 0) {
@@ -157,6 +186,7 @@ struct Node2 {
     Node2* next;
 };
 
+// Добавление в начало
 Node2* pushFront2(Node2* head, int value) {
     Node2* newNode = new Node2{value, nullptr, head};
     if (head) {
@@ -165,6 +195,7 @@ Node2* pushFront2(Node2* head, int value) {
     return newNode;
 }
 
+// Добавление в конец
 Node2* pushBack2(Node2* head, int value) {
     Node2* newNode = new Node2{value, nullptr, nullptr};
     if (head == nullptr) {
@@ -176,6 +207,35 @@ Node2* pushBack2(Node2* head, int value) {
     }
     current->next = newNode;
     newNode->prev = current;
+    return head;
+}
+
+// Добавление перед заданным элементом
+Node2* pushBefore2(Node2* head, int value, int target) {
+    Node2* temp = head;
+    while (temp && temp->data != target) {
+        temp = temp->next;
+    }
+    if (temp) {
+        Node2* newNode = new Node2{value, temp->prev, temp};
+        if (temp->prev) temp->prev->next = newNode;
+        else head = newNode;
+        temp->prev = newNode;
+    }
+    return head;
+}
+
+// Добавление после заданного элемента
+Node2* pushAfter2(Node2* head, int value, int target) {
+    Node2* temp = head;
+    while (temp && temp->data != target) {
+        temp = temp->next;
+    }
+    if (temp) {
+        Node2* newNode = new Node2{value, temp, temp->next};
+        if (temp->next) temp->next->prev = newNode;
+        temp->next = newNode;
+    }
     return head;
 }
 
@@ -302,7 +362,7 @@ int main() {
     cout << "ОДНОНАПРАВЛЕННЫЙ СПИСОК" << endl;
     Node1* h1 = nullptr;
 
-    int n, val, pos, start, k;
+    int n, val, target, pos, start, k;
     cout << "Сколько элементов в списке? ";
     cin >> n;
     for (int i = 0; i < n; i++) {
@@ -334,6 +394,18 @@ int main() {
     cout << "Список: ";
     print(h1);
     cout << endl;
+
+    cout << "Введите значение и число, перед которым вставить: ";
+    cin >> val >> target;
+    h1 = pushBefore(h1, val, target);
+    cout << "Список: ";
+    print(h1);
+
+    cout << "Введите значение и число, после которого вставить: ";
+    cin >> val >> target;
+    h1 = pushAfter(h1, val, target);
+    cout << "Список: ";
+    print(h1);
 
     cout << "Добавление k элементов. Введите индекс и k: ";
     cin >> start >> k;
@@ -390,6 +462,18 @@ int main() {
     cout << "Список: ";
     print2(h2);
     cout << endl;
+
+    cout << "Введите значение и число, перед которым вставить: ";
+    cin >> val >> target;
+    h2 = pushBefore2(h2, val, target);
+    cout << "Список: ";
+    print2(h2);
+
+    cout << "Введите значение и число, после которого вставить: ";
+    cin >> val >> target;
+    h2 = pushAfter2(h2, val, target);
+    cout << "Список: ";
+    print2(h2);
 
     cout << "Добавление k элементов. Введите индекс и k: ";
     cin >> start >> k;
