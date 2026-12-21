@@ -7,11 +7,13 @@ struct Node1 {
     Node1* next;
 };
 
+// Добавление в начало (на вершину стека)
 Node1* pushFront(Node1* top, int value) {
     Node1* newNode = new Node1{value, top};
     return newNode;
 }
 
+// Добавление в конец (на дно стека)
 Node1* pushBack(Node1* top, int value) {
     Node1* newNode = new Node1{value, nullptr};
     if (!top) {
@@ -23,6 +25,36 @@ Node1* pushBack(Node1* top, int value) {
     return top;
 }
 
+// Добавление перед заданным элементом (по значению)
+Node1* pushBefore(Node1* top, int value, int target) {
+    if (!top) return top;
+    if (top->data == target) return pushFront(top, value);
+    
+    Node1* temp = top;
+    while (temp->next && temp->next->data != target) {
+        temp = temp->next;
+    }
+    if (temp->next) {
+        Node1* newNode = new Node1{value, temp->next};
+        temp->next = newNode;
+    }
+    return top;
+}
+
+// Добавление после заданного элемента (по значению)
+Node1* pushAfter(Node1* top, int value, int target) {
+    Node1* temp = top;
+    while (temp && temp->data != target) {
+        temp = temp->next;
+    }
+    if (temp) {
+        Node1* newNode = new Node1{value, temp->next};
+        temp->next = newNode;
+    }
+    return top;
+}
+
+// Добавление по заданному индексу
 Node1* pushIndex(Node1* top, int value, int pos) {
     if (pos == 0) {
         return pushFront(top, value);
@@ -37,6 +69,7 @@ Node1* pushIndex(Node1* top, int value, int pos) {
     return top;
 }
 
+// Удаление по заданному индексу
 Node1* deleteIndex(Node1* top, int pos) {
     if (!top) {
         return nullptr;
@@ -60,6 +93,7 @@ Node1* deleteIndex(Node1* top, int pos) {
     return top;
 }
 
+// Удаление k элементов, начиная с заданного индекса
 Node1* deleteK(Node1* top, int start, int k) {
     for (int i = 0; i < k; i++) {
         top = deleteIndex(top, start);
@@ -67,6 +101,7 @@ Node1* deleteK(Node1* top, int start, int k) {
     return top;
 }
 
+// Добавление k элементов, начиная с заданного индекса
 Node1* addK(Node1* top, int start, int k) {
     for (int i = 0; i < k; i++) {
         int val; 
@@ -77,6 +112,7 @@ Node1* addK(Node1* top, int start, int k) {
     return top;
 }
 
+// Сортировка методом вставки (по возрастанию)
 Node1* sortList(Node1* top) {
     Node1* sorted = nullptr;
     while (top) {
@@ -92,6 +128,7 @@ Node1* sortList(Node1* top) {
     return sorted;
 }
 
+// Вывод стека
 void print(Node1* top) { 
     while (top) { 
         cout << top->data << " "; 
@@ -100,6 +137,7 @@ void print(Node1* top) {
     cout << endl; 
 }
 
+// Удаление стека (освобождение памяти)
 void clear(Node1* top) { 
     while (top) { 
         Node1* t = top; 
@@ -115,6 +153,7 @@ struct Node2 {
     Node2* next;
 };
 
+// Добавление в начало (на вершину)
 Node2* pushFront2(Node2* top, int value) {
     Node2* newNode = new Node2{value, nullptr, top};
     if (top) {
@@ -123,6 +162,7 @@ Node2* pushFront2(Node2* top, int value) {
     return newNode;
 }
 
+// Добавление в конец (на дно)
 Node2* pushBack2(Node2* top, int value) {
     Node2* newNode = new Node2{value, nullptr, nullptr};
     if (!top) {
@@ -137,6 +177,36 @@ Node2* pushBack2(Node2* top, int value) {
     return top;
 }
 
+// Добавление перед заданным элементом (по значению)
+Node2* pushBefore2(Node2* top, int value, int target) {
+    Node2* temp = top;
+    while (temp && temp->data != target) {
+        temp = temp->next;
+    }
+    if (temp) {
+        Node2* newNode = new Node2{value, temp->prev, temp};
+        if (temp->prev) temp->prev->next = newNode;
+        else top = newNode;
+        temp->prev = newNode;
+    }
+    return top;
+}
+
+// Добавление после заданного элемента (по значению)
+Node2* pushAfter2(Node2* top, int value, int target) {
+    Node2* temp = top;
+    while (temp && temp->data != target) {
+        temp = temp->next;
+    }
+    if (temp) {
+        Node2* newNode = new Node2{value, temp, temp->next};
+        if (temp->next) temp->next->prev = newNode;
+        temp->next = newNode;
+    }
+    return top;
+}
+
+// Добавление по заданному индексу
 Node2* pushIndex2(Node2* top, int value, int pos) {
     if (pos == 0) {
         return pushFront2(top, value);
@@ -155,6 +225,7 @@ Node2* pushIndex2(Node2* top, int value, int pos) {
     return top;
 }
 
+// Удаление по заданному индексу
 Node2* deleteIndex2(Node2* top, int pos) {
     if (!top) {
         return nullptr;
@@ -183,13 +254,15 @@ Node2* deleteIndex2(Node2* top, int pos) {
     return top;
 }
 
+// Удаление k элементов, начиная с заданного индекса
 Node2* deleteK2(Node2* top, int start, int k) {
     for (int i = 0; i < k; i++) {
-    top = deleteIndex2(top, start);
+        top = deleteIndex2(top, start);
     }
     return top;
 }
 
+// Добавление k элементов, начиная с заданного индекса
 Node2* addK2(Node2* top, int start, int k) {
     for (int i = 0; i < k; i++) {
         int val; 
@@ -200,6 +273,7 @@ Node2* addK2(Node2* top, int start, int k) {
     return top;
 }
 
+// Сортировка методом вставки (по возрастанию)
 Node2* sortList2(Node2* top) {
     Node2* sorted = nullptr;
     while (top) {
@@ -221,6 +295,7 @@ Node2* sortList2(Node2* top) {
     return sorted;
 }
 
+// Вывод стека
 void print2(Node2* top) { 
     while (top) { 
         cout << top->data << " "; 
@@ -229,6 +304,7 @@ void print2(Node2* top) {
     cout << endl; 
 }
 
+// Удаление стека (освобождение памяти)
 void clear2(Node2* top) { 
     while (top) { 
         Node2* t = top; 
@@ -241,21 +317,24 @@ void clear2(Node2* top) {
 int main() {
     setlocale(LC_ALL, "Russian");
 
+    // ==================== ОДНОНАПРАВЛЕННЫЙ СТЕК ====================
     cout << "ОДНОНАПРАВЛЕННЫЙ СТЕК" << endl;
     Node1* stack1 = nullptr;
 
-    int n, val, pos, start, k;
+    int n, val, target, pos, start, k;
     cout << "Сколько элементов в стеке? ";
     cin >> n;
+    // Создание стека (элементы кладутся на вершину)
     for (int i = 0; i < n; i++) {
         cout << "Элемент " << i + 1 << ": ";
         cin >> val;
-        stack1 = pushFront(stack1, val); // Кладем на вершину
+        stack1 = pushFront(stack1, val);
     }
     cout << "Стек: ";
     print(stack1);
     cout << endl;
 
+    // Добавление в начало (на вершину)
     cout << "Добавление на вершину. Введите число: ";
     cin >> val;
     stack1 = pushFront(stack1, val);
@@ -263,12 +342,14 @@ int main() {
     print(stack1);
     cout << endl;
 
+    // Добавление в конец (на дно)
     cout << "Добавление на дно. Введите число: "; cin >> val;
     stack1 = pushBack(stack1, val);
     cout << "Стек: ";
     print(stack1);
     cout << endl;
 
+    // Добавление по заданному индексу
     cout << "Добавление по индексу. Введите индекс и число: ";
     cin >> pos >> val;
     stack1 = pushIndex(stack1, val, pos);
@@ -276,6 +357,23 @@ int main() {
     print(stack1);
     cout << endl;
 
+    // Добавление перед заданным элементом
+    cout << "Добавление перед заданным элементом. Введите число и значение-цель: ";
+    cin >> val >> target;
+    stack1 = pushBefore(stack1, val, target);
+    cout << "Стек: ";
+    print(stack1);
+    cout << endl;
+
+    // Добавление после заданного элемента
+    cout << "Добавление после заданного элемента. Введите число и значение-цель: ";
+    cin >> val >> target;
+    stack1 = pushAfter(stack1, val, target);
+    cout << "Стек: ";
+    print(stack1);
+    cout << endl;
+
+    // Добавление k элементов с заданного индекса
     cout << "Добавление k элементов. Введите индекс и k: ";
     cin >> start >> k;
     stack1 = addK(stack1, start, k);
@@ -283,6 +381,7 @@ int main() {
     print(stack1);
     cout << endl;
 
+    // Удаление k элементов с заданного индекса
     cout << "Удаление k элементов. Введите индекс и k: ";
     cin >> start >> k;
     stack1 = deleteK(stack1, start, k);
@@ -290,6 +389,7 @@ int main() {
     print(stack1);
     cout << endl;
 
+    // Сортировка
     cout << "Сортировка..." << endl;
     stack1 = sortList(stack1);
     cout << "Отсортированный: ";
@@ -297,10 +397,12 @@ int main() {
     clear(stack1);
     cout << endl;
 
+    // ==================== ДВУНАПРАВЛЕННЫЙ СТЕК ====================
     cout << "ДВУНАПРАВЛЕННЫЙ СТЕК" << endl;
     Node2* stack2 = nullptr;
 
     cout << "Сколько элементов в стеке? "; cin >> n;
+    // Создание стека
     for (int i = 0; i < n; i++) {
         cout << "Элемент " << i + 1 << ": ";
         cin >> val;
@@ -310,6 +412,7 @@ int main() {
     print2(stack2);
     cout << endl;
 
+    // Добавление в начало (на вершину)
     cout << "Добавление на вершину. Введите число: ";
     cin >> val;
     stack2 = pushFront2(stack2, val);
@@ -317,6 +420,7 @@ int main() {
     print2(stack2);
     cout << endl;
 
+    // Добавление в конец (на дно)
     cout << "Добавление на дно. Введите число: ";
     cin >> val;
     stack2 = pushBack2(stack2, val);
@@ -324,6 +428,7 @@ int main() {
     print2(stack2);
     cout << endl;
 
+    // Добавление по заданному индексу
     cout << "Добавление по индексу. Введите индекс и число: ";
     cin >> pos >> val;
     stack2 = pushIndex2(stack2, val, pos);
@@ -331,6 +436,23 @@ int main() {
     print2(stack2);
     cout << endl;
 
+    // Добавление перед заданным элементом
+    cout << "Добавление перед заданным элементом. Введите число и значение-цель: ";
+    cin >> val >> target;
+    stack2 = pushBefore2(stack2, val, target);
+    cout << "Стек: ";
+    print2(stack2);
+    cout << endl;
+
+    // Добавление после заданного элемента
+    cout << "Добавление после заданного элемента. Введите число и значение-цель: ";
+    cin >> val >> target;
+    stack2 = pushAfter2(stack2, val, target);
+    cout << "Стек: ";
+    print2(stack2);
+    cout << endl;
+
+    // Добавление k элементов
     cout << "Добавление k элементов. Введите индекс и k: ";
     cin >> start >> k;
     stack2 = addK2(stack2, start, k);
@@ -338,6 +460,7 @@ int main() {
     print2(stack2);
     cout << endl;
 
+    // Удаление k элементов
     cout << "Удаление k элементов. Введите индекс и k: ";
     cin >> start >> k;
     stack2 = deleteK2(stack2, start, k);
@@ -345,6 +468,7 @@ int main() {
     print2(stack2);
     cout << endl;
 
+    // Сортировка
     cout << "Сортировка..." << endl;
     stack2 = sortList2(stack2);
     cout << "Отсортированный: ";
