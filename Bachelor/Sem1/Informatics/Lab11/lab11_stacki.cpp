@@ -317,7 +317,6 @@ void clear2(Node2* top) {
 int main() {
     setlocale(LC_ALL, "Russian");
 
-    // ==================== ОДНОНАПРАВЛЕННЫЙ СТЕК ====================
     cout << "ОДНОНАПРАВЛЕННЫЙ СТЕК" << endl;
     Node1* stack1 = nullptr;
 
@@ -397,7 +396,6 @@ int main() {
     clear(stack1);
     cout << endl;
 
-    // ==================== ДВУНАПРАВЛЕННЫЙ СТЕК ====================
     cout << "ДВУНАПРАВЛЕННЫЙ СТЕК" << endl;
     Node2* stack2 = nullptr;
 
