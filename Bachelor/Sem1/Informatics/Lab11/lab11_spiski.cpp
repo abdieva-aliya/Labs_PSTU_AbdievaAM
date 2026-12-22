@@ -23,106 +23,95 @@ Node1* pushBack(Node1* head, int value) {
     if (head == nullptr) {
         return newNode;
     }
-    Node1* current = head;
-    while (current->next != nullptr) {
-        current = current->next;
+    Node1* temp = head;
+    while (temp->next != nullptr) {
+        temp = temp->next;
     }
-    current->next = newNode;
+    temp->next = newNode;
+    return head;
+}
+
+// Добавление по индексу
+Node1* pushIndex(Node1* head, int value, int pos) {
+    if (pos == 0) {
+        return pushFront(head, value);
+    }
+    Node1* temp = head;
+    for (int i = 0; i < pos - 1 && temp != nullptr; i++) {
+        temp = temp->next;
+    }
+    if (temp != nullptr) {
+        Node1* newNode = new Node1;
+        newNode->data = value;
+        newNode->next = temp->next;
+        temp->next = newNode;
+    }
     return head;
 }
 
 // Добавление перед заданным элементом
-Node1* pushBefore(Node1* head, int value, int target) {
-    if (!head) return head;
-    if (head->data == target) return pushFront(head, value); // если цель — голова
-    
+Node1* pushBefore(Node1* head, int value, int goal) {
+    if (head == nullptr) {
+        return head;
+    }
+    if (head->data == goal) {
+        return pushFront(head, value);
+    }
     Node1* temp = head;
-    while (temp->next && temp->next->data != target) {
+    while (temp->next != nullptr && temp->next->data != goal) {
         temp = temp->next;
     }
-    if (temp->next) { // нашли
-        Node1* newNode = new Node1{value, temp->next};
+    if (temp->next != nullptr) {
+        Node1* newNode = new Node1;
+        newNode->data = value;
+        newNode->next = temp->next;
         temp->next = newNode;
     }
     return head;
 }
 
 // Добавление после заданного элемента
-Node1* pushAfter(Node1* head, int value, int target) {
+Node1* pushAfter(Node1* head, int value, int goal) {
     Node1* temp = head;
-    while (temp && temp->data != target) {
+    while (temp != nullptr && temp->data != goal) {
         temp = temp->next;
     }
-    if (temp) { // нашли
-        Node1* newNode = new Node1{value, temp->next};
+    if (temp != nullptr) {
+        Node1* newNode = new Node1;
+        newNode->data = value;
+        newNode->next = temp->next;
         temp->next = newNode;
     }
     return head;
 }
 
-// Поиск узла по его индексу
-Node1* getAt(Node1* head, int k) {
-    if (k < 0) {
-        return nullptr;
-    }
-    int i = 0;
-    Node1* temp = head;
-    while (temp != nullptr && i != k) {
-        temp = temp->next;
-        i++;
-    }
-    if (k != i) {
-        return nullptr;
-    }
-    return temp;
-}
-
-// Вставка по заданному индексу
-Node1* insert(Node1* head, int k, int data) {
-    Node1* left = getAt(head, k);
-    if (left == nullptr) {
-        return head;
-    }
-    Node1* temp = new Node1;
-    temp->data = data;
-    temp->next = left->next;
-    left->next = temp;
-    return head;
-}
-
-// Удаление первого элемента
-Node1* popFront(Node1* head) {
+// Удаление по индексу
+Node1* deleteIndex(Node1* head, int pos) {
     if (head == nullptr) {
         return nullptr;
     }
+    if (pos == 0) {
+        Node1* temp = head;
+        head = head->next;
+        delete temp;
+        return head;
+    }
     Node1* temp = head;
-    head = head->next;
-    delete temp;
-    return head;
-}
-
-// Удаление по заданному индексу
-Node1* erase(Node1* head, int k) {
-    if (head == nullptr || k < 0) {
-        return head;
+    for (int i = 0; i < pos - 1 && temp != nullptr; i++) {
+        temp = temp->next;
     }
-    if (k == 0) {
-        return popFront(head);
+    if (temp != nullptr && temp->next != nullptr) {
+        Node1* del = temp->next;
+        temp->next = del->next;
+        delete del;
     }
-    Node1* prev = getAt(head, k - 1);
-    if (prev == nullptr || prev->next == nullptr) {
-        return head;
-    }
-    Node1* toDelete = prev->next;
-    prev->next = toDelete->next;
-    delete toDelete;
     return head;
 }
 
 // Удаление k элементов
 Node1* deleteK(Node1* head, int start, int k) {
     for (int i = 0; i < k; i++) {
-        head = erase(head, start);
+        head = deleteIndex(head, start);
     }
     return head;
 }
@@ -133,52 +122,80 @@ Node1* addK(Node1* head, int start, int k) {
         int val;
         cout << "Значение на позицию " << start + i << ": ";
         cin >> val;
-        head = insert(head, start + i - 1, val);
+        head = pushIndex(head, val, start + i);
     }
     return head;
 }
 
-// Сортировка методом вставки
+// Вывод в квадратных скобках
+void printSkobki(Node1* head) {
+    if (head == nullptr) {
+        cout << "(пусто)";
+        return;
+    }
+    cout << "[ ";
+    while (head != nullptr) {
+        cout << head->data << " ";
+        head = head->next;
+    }
+    cout << "]";
+}
+
+// Сортировка вставкой с визуализацией
 Node1* sortList(Node1* head) {
-    if (head == nullptr || head->next == nullptr) {
-        return head;
-    }
+    cout << endl;
+    cout << "Сортировка вставкой" << endl;
+    cout << "Исходный: ";
+    printSkobki(head);
+    cout << endl;
+    
     Node1* sorted = nullptr;
-    Node1* current = head;
-    while (current != nullptr) {
-        Node1* next = current->next;
-        if (sorted == nullptr || sorted->data >= current->data) {
-            current->next = sorted;
-            sorted = current;
-        } else {
-            Node1* temp = sorted;
-            while (temp->next != nullptr && temp->next->data < current->data) temp = temp->next;
-            current->next = temp->next;
-            temp->next = current;
+    Node1* rest = head;
+    int step = 1;
+    
+    while (rest != nullptr) {
+        Node1* next = rest->next;
+        cout << endl;
+        cout << "Шаг " << step++ << ": берем " << rest->data << " -> ";
+        
+        Node1** pos = &sorted;
+        while (*pos != nullptr && (*pos)->data < rest->data) {
+            pos = &(*pos)->next;
         }
-        current = next;
+        
+        if (*pos == nullptr) {
+            cout << "в конец отсортированной части" << endl;
+        } else {
+            cout << "перед " << (*pos)->data << endl;
+        }
+        
+        rest->next = *pos;
+        *pos = rest;
+        rest = next;
+        
+        cout << "Отсортировано: ";
+        printSkobki(sorted);
+        cout << "   Осталось: ";
+        if (rest == nullptr) {
+            cout << "(пусто)";
+        } else {
+            Node1* t = rest; while (t != nullptr) { cout << t->data << " "; t = t->next; }
+        }
+        cout << endl;
     }
+    cout << "Сортировка завершена!" << endl;
     return sorted;
 }
 
-// Удаление списка
-void clear(Node1* head) {
-    while (head != nullptr) {
-        Node1* temp = head;
-        head = head->next;
-        delete temp;
-    }
-}
-
-// Вывод
+// Обычный вывод
 void print(Node1* head) {
-    Node1* current = head;
-    while (current != nullptr) {
-        cout << current->data << " ";
-        current = current->next;
+    while (head != nullptr) {
+        cout << head->data << " ";
+        head = head->next;
     }
     cout << endl;
 }
+
 
 struct Node2 {
     int data;
@@ -188,8 +205,11 @@ struct Node2 {
 
 // Добавление в начало
 Node2* pushFront2(Node2* head, int value) {
-    Node2* newNode = new Node2{value, nullptr, head};
-    if (head) {
+    Node2* newNode = new Node2;
+    newNode->data = value;
+    newNode->prev = nullptr;
+    newNode->next = head;
+    if (head != nullptr) {
         head->prev = newNode;
     }
     return newNode;
@@ -197,164 +217,204 @@ Node2* pushFront2(Node2* head, int value) {
 
 // Добавление в конец
 Node2* pushBack2(Node2* head, int value) {
-    Node2* newNode = new Node2{value, nullptr, nullptr};
+    Node2* newNode = new Node2;
+    newNode->data = value;
+    newNode->prev = nullptr;
+    newNode->next = nullptr;
     if (head == nullptr) {
         return newNode;
     }
-    Node2* current = head;
-    while (current->next != nullptr) {
-        current = current->next;
+    Node2* temp = head;
+    while (temp->next != nullptr) {
+        temp = temp->next;
     }
-    current->next = newNode;
-    newNode->prev = current;
+    temp->next = newNode;
+    newNode->prev = temp;
+    return head;
+}
+
+// Добавление по индексу
+Node2* pushIndex2(Node2* head, int value, int pos) {
+    if (pos == 0) {
+        return pushFront2(head, value);
+    }
+    Node2* temp = head;
+    for (int i = 0; i < pos - 1 && temp != nullptr; i++) {
+        temp = temp->next;
+    }
+    if (temp != nullptr) {
+        Node2* newNode = new Node2;
+        newNode->data = value;
+        newNode->prev = temp;
+        newNode->next = temp->next;
+        if (temp->next != nullptr) {
+            temp->next->prev = newNode;
+        }
+        temp->next = newNode;
+    }
     return head;
 }
 
 // Добавление перед заданным элементом
-Node2* pushBefore2(Node2* head, int value, int target) {
+Node2* pushBefore2(Node2* head, int value, int goal) {
     Node2* temp = head;
-    while (temp && temp->data != target) {
+    while (temp != nullptr && temp->data != goal) {
         temp = temp->next;
     }
-    if (temp) {
-        Node2* newNode = new Node2{value, temp->prev, temp};
-        if (temp->prev) temp->prev->next = newNode;
-        else head = newNode;
+    if (temp != nullptr) {
+        Node2* newNode = new Node2;
+        newNode->data = value;
+        newNode->prev = temp->prev;
+        newNode->next = temp;
+        if (temp->prev != nullptr) {
+            temp->prev->next = newNode;
+        } else {
+            head = newNode;
+        }
         temp->prev = newNode;
     }
     return head;
 }
 
 // Добавление после заданного элемента
-Node2* pushAfter2(Node2* head, int value, int target) {
+Node2* pushAfter2(Node2* head, int value, int goal) {
     Node2* temp = head;
-    while (temp && temp->data != target) {
+    while (temp != nullptr && temp->data != goal) {
         temp = temp->next;
     }
-    if (temp) {
-        Node2* newNode = new Node2{value, temp, temp->next};
-        if (temp->next) temp->next->prev = newNode;
+    if (temp != nullptr) {
+        Node2* newNode = new Node2;
+        newNode->data = value;
+        newNode->prev = temp;
+        newNode->next = temp->next;
+        if (temp->next != nullptr) {
+            temp->next->prev = newNode;
+        }
         temp->next = newNode;
     }
     return head;
 }
 
-Node2* getAt2(Node2* head, int k) {
-    if (k < 0) {
-        return nullptr;
+// Удаление по индексу
+Node2* deleteIndex2(Node2* head, int pos) {
+    if (head == nullptr) return nullptr;
+    if (pos == 0) {
+        Node2* temp = head;
+        head = head->next;
+        if (head != nullptr) {
+            head->prev = nullptr;
+        }
+        delete temp;
+        return head;
     }
-    int i = 0;
     Node2* temp = head;
-    while (temp != nullptr && i != k) {
+    for (int i = 0; i < pos && temp != nullptr; i++) {
         temp = temp->next;
-        i++;
     }
-    if (k != i) {
-        return nullptr;
+    if (temp != nullptr) {
+        if (temp->prev != nullptr) {
+            temp->prev->next = temp->next;
+        }
+        if (temp->next != nullptr) {
+            temp->next->prev = temp->prev;
+        }
+        delete temp;
     }
-    return temp;
-}
-
-Node2* insert2(Node2* head, int k, int data) {
-    Node2* left = getAt2(head, k);
-    if (left == nullptr) {
-        return head;
-    }
-    Node2* temp = new Node2{data, left, left->next};
-    if (left->next) {
-        left->next->prev = temp;
-    }
-    left->next = temp;
     return head;
 }
 
-Node2* popFront2(Node2* head) {
-    if (head == nullptr) {
-        return nullptr;
-    }
-    Node2* temp = head;
-    head = head->next;
-    if (head) {
-        head->prev = nullptr;
-    }
-    delete temp;
-    return head;
-}
-
-Node2* erase2(Node2* head, int k) {
-    if (head == nullptr || k < 0) {
-        return head;
-    }
-    if (k == 0) {
-        return popFront2(head);
-    }
-    Node2* toDelete = getAt2(head, k);
-    if (toDelete == nullptr) {
-        return head;
-    }
-    if (toDelete->prev) {
-        toDelete->prev->next = toDelete->next;
-    }
-    if (toDelete->next) {
-        toDelete->next->prev = toDelete->prev;
-    }
-    delete toDelete;
-    return head;
-}
-
+// Удаление k элементов
 Node2* deleteK2(Node2* head, int start, int k) {
     for (int i = 0; i < k; i++) {
-        head = erase2(head, start);
+        head = deleteIndex2(head, start);
     }
     return head;
 }
 
+// Добавление k элементов
 Node2* addK2(Node2* head, int start, int k) {
     for (int i = 0; i < k; i++) {
         int val;
         cout << "Значение на позицию " << start + i << ": ";
         cin >> val;
-        head = insert2(head, start + i - 1, val);
+        head = pushIndex2(head, val, start + i);
     }
     return head;
 }
 
+// Вывод в квадратных скобках
+void printSkobki2(Node2* head) {
+    if (head == nullptr) {
+        cout << "(пусто)";
+        return;
+    }
+    cout << "[ ";
+    while (head != nullptr) {
+        cout << head->data << " ";
+        head = head->next;
+    }
+    cout << "]";
+}
+
+// Сортировка вставками с визуализацией
 Node2* sortList2(Node2* head) {
+    cout << endl;
+    cout << "Сортировка вставкой" << endl;
+    cout << "Исходный: ";
+    printSkobki2(head);
+    cout << endl;
+    
     Node2* sorted = nullptr;
-    Node2* current = head;
-    while (current) {
-        Node2* next = current->next;
+    Node2* rest = head;
+    int step = 1;
+    
+    while (rest != nullptr) {
+        Node2* next = rest->next;
+        cout << endl;
+        cout << "Шаг " << step++ << ": берем " << rest->data << " -> ";
+        
         Node2** pos = &sorted;
-        while (*pos && (*pos)->data < current->data) {
+        while (*pos != nullptr && (*pos)->data < rest->data) {
             pos = &(*pos)->next;
         }
-        current->next = *pos;
-        if (*pos) {
-            (*pos)->prev = current;
+        
+        if (*pos == nullptr) {
+            cout << "в конец отсортированной части" << endl;
+        } else {
+            cout << "перед " << (*pos)->data << endl;
         }
-        current->prev = nullptr;
-        *pos = current;
-        current = next;
+        
+        rest->next = *pos;
+        if (*pos != nullptr) {
+            (*pos)->prev = rest;
+        }
+        rest->prev = nullptr;
+        *pos = rest;
+        rest = next;
+        
+        cout << "Отсортировано: ";
+        printSkobki2(sorted);
+        cout << "   Осталось: ";
+        if (rest == nullptr) {
+            cout << "(пусто)";
+        } else {
+            Node2* t = rest; while (t != nullptr) { cout << t->data << " "; t = t->next; }
+        }
+        cout << endl;
     }
+    cout << "Сортировка завершена!" << endl;
     return sorted;
 }
 
-void clear2(Node2* head) {
-    while (head != nullptr) {
-        Node2* temp = head;
-        head = head->next;
-        delete temp;
-    }
-}
-
+// Обычный вывод
 void print2(Node2* head) {
-    Node2* current = head;
-    while (current != nullptr) {
-        cout << current->data << " ";
-        current = current->next;
+    while (head != nullptr) {
+        cout << head->data << " ";
+        head = head->next;
     }
     cout << endl;
 }
+
 
 int main() {
     setlocale(LC_ALL, "Russian");
@@ -362,11 +422,11 @@ int main() {
     cout << "ОДНОНАПРАВЛЕННЫЙ СПИСОК" << endl;
     Node1* h1 = nullptr;
 
-    int n, val, target, pos, start, k;
+    int n, val, pos, start, k, goal;
     cout << "Сколько элементов в списке? ";
     cin >> n;
+    cout << "Введите " << n << " элементов: ";
     for (int i = 0; i < n; i++) {
-        cout << "Элемент " << i + 1 << ": ";
         cin >> val;
         h1 = pushBack(h1, val);
     }
@@ -390,22 +450,24 @@ int main() {
 
     cout << "Добавление по индексу. Введите индекс и число: ";
     cin >> pos >> val;
-    h1 = insert(h1, pos, val);
+    h1 = pushIndex(h1, val, pos);
     cout << "Список: ";
     print(h1);
     cout << endl;
 
-    cout << "Введите значение и число, перед которым вставить: ";
-    cin >> val >> target;
-    h1 = pushBefore(h1, val, target);
+    cout << "Добавление перед заданным элементом. Введите число и цель: ";
+    cin >> val >> goal;
+    h1 = pushBefore(h1, val, goal);
     cout << "Список: ";
     print(h1);
+    cout << endl;
 
-    cout << "Введите значение и число, после которого вставить: ";
-    cin >> val >> target;
-    h1 = pushAfter(h1, val, target);
+    cout << "Добавление после заданного элемента. Введите число и цель: ";
+    cin >> val >> goal;
+    h1 = pushAfter(h1, val, goal);
     cout << "Список: ";
     print(h1);
+    cout << endl;
 
     cout << "Добавление k элементов. Введите индекс и k: ";
     cin >> start >> k;
@@ -417,15 +479,13 @@ int main() {
     cout << "Удаление k элементов. Введите индекс и k: ";
     cin >> start >> k;
     h1 = deleteK(h1, start, k);
-    cout << "Список: "; 
+    cout << "Список: ";
     print(h1);
     cout << endl;
 
-    cout << "Сортировка..." << endl;
     h1 = sortList(h1);
-    cout << "Отсортированный: "; 
+    cout << "Отсортированный: ";
     print(h1);
-    clear(h1);
     cout << endl;
 
     cout << "ДВУНАПРАВЛЕННЫЙ СПИСОК" << endl;
@@ -433,8 +493,8 @@ int main() {
 
     cout << "Сколько элементов в списке? ";
     cin >> n;
+    cout << "Введите " << n << " элементов: ";
     for (int i = 0; i < n; i++) {
-        cout << "Элемент " << i + 1 << ": ";
         cin >> val;
         h2 = pushBack2(h2, val);
     }
@@ -449,7 +509,7 @@ int main() {
     print2(h2);
     cout << endl;
 
-    cout << "Добавление в конец. Введите число: ";
+    cout << "Добавление в конец. Введите число: "; 
     cin >> val;
     h2 = pushBack2(h2, val);
     cout << "Список: ";
@@ -458,22 +518,24 @@ int main() {
 
     cout << "Добавление по индексу. Введите индекс и число: ";
     cin >> pos >> val;
-    h2 = insert2(h2, pos, val);
+    h2 = pushIndex2(h2, val, pos);
     cout << "Список: ";
     print2(h2);
     cout << endl;
 
-    cout << "Введите значение и число, перед которым вставить: ";
-    cin >> val >> target;
-    h2 = pushBefore2(h2, val, target);
+    cout << "Добавление перед заданным элементом. Введите число и цель: ";
+    cin >> val >> goal;
+    h2 = pushBefore2(h2, val, goal);
     cout << "Список: ";
     print2(h2);
+    cout << endl;
 
-    cout << "Введите значение и число, после которого вставить: ";
-    cin >> val >> target;
-    h2 = pushAfter2(h2, val, target);
+    cout << "Добавление после заданного элемента. Введите число и цель: ";
+    cin >> val >> goal;
+    h2 = pushAfter2(h2, val, goal);
     cout << "Список: ";
     print2(h2);
+    cout << endl;
 
     cout << "Добавление k элементов. Введите индекс и k: ";
     cin >> start >> k;
@@ -489,12 +551,9 @@ int main() {
     print2(h2);
     cout << endl;
 
-    cout << "Сортировка..." << endl;
     h2 = sortList2(h2);
     cout << "Отсортированный: ";
     print2(h2);
-    clear2(h2);
-    cout << endl;
 
     return 0;
 }
