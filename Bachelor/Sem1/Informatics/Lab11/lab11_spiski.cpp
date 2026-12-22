@@ -130,7 +130,7 @@ Node1* addK(Node1* head, int start, int k) {
 // Вывод в квадратных скобках
 void printSkobki(Node1* head) {
     if (head == nullptr) {
-        cout << "(пусто)";
+        cout << " ";
         return;
     }
     cout << "[ ";
@@ -150,16 +150,16 @@ Node1* sortList(Node1* head) {
     cout << endl;
     
     Node1* sorted = nullptr;
-    Node1* rest = head;
+    Node1* ostat = head;
     int step = 1;
     
-    while (rest != nullptr) {
-        Node1* next = rest->next;
+    while (ostat != nullptr) {
+        Node1* next = ostat->next;
         cout << endl;
-        cout << "Шаг " << step++ << ": берем " << rest->data << " -> ";
+        cout << "Шаг " << step++ << ": берем " << ostat->data << " -> ";
         
         Node1** pos = &sorted;
-        while (*pos != nullptr && (*pos)->data < rest->data) {
+        while (*pos != nullptr && (*pos)->data < ostat->data) {
             pos = &(*pos)->next;
         }
         
@@ -169,17 +169,20 @@ Node1* sortList(Node1* head) {
             cout << "перед " << (*pos)->data << endl;
         }
         
-        rest->next = *pos;
-        *pos = rest;
-        rest = next;
+        ostat->next = *pos;
+        *pos = ostat;
+        ostat = next;
         
         cout << "Отсортировано: ";
         printSkobki(sorted);
         cout << "   Осталось: ";
-        if (rest == nullptr) {
-            cout << "(пусто)";
+        if (ostat == nullptr) {
+            cout << " ";
         } else {
-            Node1* t = rest; while (t != nullptr) { cout << t->data << " "; t = t->next; }
+            Node1* t = ostat;
+            while (t != nullptr) {
+                cout << t->data << " "; t = t->next;
+            }
         }
         cout << endl;
     }
@@ -346,7 +349,7 @@ Node2* addK2(Node2* head, int start, int k) {
 // Вывод в квадратных скобках
 void printSkobki2(Node2* head) {
     if (head == nullptr) {
-        cout << "(пусто)";
+        cout << " ";
         return;
     }
     cout << "[ ";
@@ -357,7 +360,7 @@ void printSkobki2(Node2* head) {
     cout << "]";
 }
 
-// Сортировка вставками с визуализацией
+// Сортировка вставкой с визуализацией
 Node2* sortList2(Node2* head) {
     cout << endl;
     cout << "Сортировка вставкой" << endl;
@@ -366,16 +369,16 @@ Node2* sortList2(Node2* head) {
     cout << endl;
     
     Node2* sorted = nullptr;
-    Node2* rest = head;
+    Node2* ostat = head;
     int step = 1;
     
-    while (rest != nullptr) {
-        Node2* next = rest->next;
+    while (ostat != nullptr) {
+        Node2* next = ostat->next;
         cout << endl;
-        cout << "Шаг " << step++ << ": берем " << rest->data << " -> ";
+        cout << "Шаг " << step++ << ": берем " << ostat->data << " -> ";
         
         Node2** pos = &sorted;
-        while (*pos != nullptr && (*pos)->data < rest->data) {
+        while (*pos != nullptr && (*pos)->data < ostat->data) {
             pos = &(*pos)->next;
         }
         
@@ -385,21 +388,21 @@ Node2* sortList2(Node2* head) {
             cout << "перед " << (*pos)->data << endl;
         }
         
-        rest->next = *pos;
+        ostat->next = *pos;
         if (*pos != nullptr) {
-            (*pos)->prev = rest;
+            (*pos)->prev = ostat;
         }
-        rest->prev = nullptr;
-        *pos = rest;
-        rest = next;
+        ostat->prev = nullptr;
+        *pos = ostat;
+        ostat = next;
         
         cout << "Отсортировано: ";
         printSkobki2(sorted);
         cout << "   Осталось: ";
-        if (rest == nullptr) {
-            cout << "(пусто)";
+        if (ostat == nullptr) {
+            cout << " ";
         } else {
-            Node2* t = rest; while (t != nullptr) { cout << t->data << " "; t = t->next; }
+            Node2* t = ostat; while (t != nullptr) { cout << t->data << " "; t = t->next; }
         }
         cout << endl;
     }
