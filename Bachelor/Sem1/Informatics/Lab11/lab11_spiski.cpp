@@ -183,6 +183,7 @@ Node1* sortList(Node1* head) {
         }
         cout << endl;
     }
+    cout << endl;
     cout << "Сортировка завершена!" << endl;
     return sorted;
 }
@@ -402,6 +403,7 @@ Node2* sortList2(Node2* head) {
         }
         cout << endl;
     }
+    cout << endl;
     cout << "Сортировка завершена!" << endl;
     return sorted;
 }
